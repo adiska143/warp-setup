@@ -1,0 +1,8 @@
+# Never commit device keys or logs
+config.json
+*.log
+*.bak
+.env
+
+# Local scratch
+.tmp/
