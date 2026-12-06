@@ -1,5 +1,9 @@
 # warp-setup
 
+[**English**](README.md) · [Русский](README.ru.md)
+
+[![ci](https://github.com/adiska143/warp-setup/actions/workflows/ci.yml/badge.svg)](https://github.com/adiska143/warp-setup/actions/workflows/ci.yml)
+
 Cloudflare WARP as a **real system-wide tunnel** on systemd Linux, built on
 [usque](https://github.com/Diniboy1123/usque) — an open MASQUE implementation of
 the WARP protocol — with a DPI-resistant SNI override, automatic routing/DNS,
@@ -45,7 +49,18 @@ app — including ones installed later — goes through WARP without per-app set
 
 ## Install
 
+From the latest release (no git needed):
+
 ```bash
+curl -fsSL https://github.com/adiska143/warp-setup/releases/latest/download/warp-setup.sh -o warp-setup.sh
+sudo bash warp-setup.sh
+```
+
+From source:
+
+```bash
+git clone https://github.com/adiska143/warp-setup
+cd warp-setup
 sudo ./warp-setup.sh            # install / update (idempotent)
 ./warp-setup.sh --check         # dependency check, no root needed
 ```
@@ -67,6 +82,8 @@ curl -s https://www.cloudflare.com/cdn-cgi/trace | grep warp=   # warp=on
 
 If you are on Omarchy, a **WARP** switch appears in the network panel (next to
 the DNS row). Its polkit rule allows the user to start/stop only this one unit.
+
+![WARP toggle in the Omarchy network panel](docs/panel.png)
 
 ## Uninstall
 

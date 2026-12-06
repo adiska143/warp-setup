@@ -1,5 +1,9 @@
 # warp-setup
 
+[English](README.md) · [**Русский**](README.ru.md)
+
+[![ci](https://github.com/adiska143/warp-setup/actions/workflows/ci.yml/badge.svg)](https://github.com/adiska143/warp-setup/actions/workflows/ci.yml)
+
 Cloudflare WARP как **полноценный системный туннель** на Linux с systemd,
 построенный на [usque](https://github.com/Diniboy1123/usque) — открытой
 реализации протокола WARP по MASQUE — с обходом DPI подменой SNI, автоматической
@@ -45,7 +49,18 @@ Cloudflare WARP как **полноценный системный туннел�
 
 ## Установка
 
+Из последнего релиза (git не нужен):
+
 ```bash
+curl -fsSL https://github.com/adiska143/warp-setup/releases/latest/download/warp-setup.sh -o warp-setup.sh
+sudo bash warp-setup.sh
+```
+
+Из исходников:
+
+```bash
+git clone https://github.com/adiska143/warp-setup
+cd warp-setup
 sudo ./warp-setup.sh            # установить / обновить (идемпотентно)
 ./warp-setup.sh --check         # проверка зависимостей, root не нужен
 ```
@@ -67,6 +82,8 @@ curl -s https://www.cloudflare.com/cdn-cgi/trace | grep warp=   # warp=on
 
 На Omarchy в панели сети появляется переключатель **WARP** (рядом со строкой
 DNS). Polkit-правило разрешает пользователю управлять только этим одним юнитом.
+
+![Переключатель WARP в панели сети Omarchy](docs/panel.png)
 
 ## Удаление
 

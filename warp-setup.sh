@@ -60,7 +60,10 @@ while [ $# -gt 0 ]; do
 done
 
 # ---------------------------------------------------------------- окружение --
-[ -r /etc/os-release ] && . /etc/os-release || true
+if [ -r /etc/os-release ]; then
+  # shellcheck source=/dev/null
+  . /etc/os-release
+fi
 ARCH="$(uname -m)"
 TARGET_USER="${SUDO_USER:-$USER}"
 TARGET_HOME="$(getent passwd "$TARGET_USER" 2>/dev/null | cut -d: -f6 || echo "$HOME")"
@@ -564,9 +567,11 @@ EOS
 EOS
   chown -R "$TARGET_USER:" "$dir" 2>/dev/null || true
 
-  "${runas[@]}" "$obin" restart shell >/dev/null 2>&1 \
-    && log "shell Omarchy перезапущен" \
-    || warn "перезапусти shell вручную: omarchy restart shell"
+  if "${runas[@]}" "$obin" restart shell >/dev/null 2>&1; then
+    log "shell Omarchy перезапущен"
+  else
+    warn "перезапусти shell вручную: omarchy restart shell"
+  fi
 }
 
 # ---------------------------------------------------------------- fallback ---
@@ -669,7 +674,9 @@ uninstall_all() {
   systemctl disable --now warp-tunnel.service       2>/dev/null || true
   systemctl disable --now warp-tunnel-watchdog.timer 2>/dev/null || true
   systemctl disable --now warp-desync.service        2>/dev/null || true
-  [ -x /usr/local/lib/warp-tunnel.sh ] && /usr/local/lib/warp-tunnel.sh down 2>/dev/null || true
+  if [ -x /usr/local/lib/warp-tunnel.sh ]; then
+    /usr/local/lib/warp-tunnel.sh down 2>/dev/null || true
+  fi
   rm -f /etc/systemd/system/warp-tunnel.service \
         /etc/systemd/system/warp-tunnel-watchdog.service \
         /etc/systemd/system/warp-tunnel-watchdog.timer \

@@ -1,0 +1,24 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  shell:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Bash syntax
+        run: bash -n warp-setup.sh
+
+      - name: ShellCheck
+        run: shellcheck --severity=error warp-setup.sh
+
+      - name: Embedded scripts syntax
+        run: python3 ci/check-embedded.py warp-setup.sh
